@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LM10 - Official Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-style: italic; /* Apply italic font globally */
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #fff;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #000000; /* Black header */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.1), rgba(0, 0, 0, 0.1)); /* Gold accent overlay */
+            animation: pulse 5s infinite;
+            z-index: -1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.5; }
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo img {
+            height: 50px;
+            animation: logoFadeIn 1.5s ease;
+        }
+
+        @keyframes logoFadeIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #FFD700; /* Gold accent */
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #FFD700;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 8rem 2rem;
+            background: linear-gradient(180deg, #004D98, #A50044); /* FC Barcelona colors */
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.si.com/.image/t_share/MTk0NTQwMzAxMDA2Njc3Mzc5/lionel-messi-kiss-world-cup-trophy.jpg') no-repeat center center/cover;
+            opacity: 0.4;
+            animation: zoomBackground 10s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes zoomBackground {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 2.5rem;
+            animation: scaleIn 1.2s ease forwards;
+            opacity: 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background-color: #FFD700; /* Gold accent */
+            color: #004D98;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: bounceIn 1.5s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            60% { opacity: 1; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Shop Section */
+        .products {
+            padding: 3rem 2rem;
+            background-color: #f5f6f5;
+        }
+
+        .products h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #004D98;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            border: 1px solid #004D98;
+            background-color: #fff;
+            color: #004D98;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background-color 0.3s, color 0.3s, transform 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #004D98;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border: 1px solid #eee;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: revealCard 0.8s ease forwards;
+            animation-delay: calc(var(--index) * 0.1s);
+        }
+
+        .product-card img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card h3 {
+            font-size: 1.3rem;
+            margin: 1rem 0 0.5rem;
+            color: #004D98;
+        }
+
+        .product-card p {
+            font-size: 1.1rem;
+            color: #A50044;
+        }
+
+        @keyframes revealCard {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* About Section */
+        .about {
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #004D98;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .messi-image img {
+            max-width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .messi-bio {
+            text-align: left;
+            flex: 1;
+        }
+
+        .messi-bio p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 3rem 2rem;
+        }
+
+        .contact h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #004D98;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: #A50044;
+        }
+
+        .contact-form button {
+            padding: 0.8rem;
+            background-color: #A50044;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .contact-form button:hover {
+            background-color: #8B0037;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #A50044;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-icon:hover {
+            color: #A50044;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo img {
+                height: 40px;
+            }
+
+            .hero {
+                padding: 4rem 1rem;
+                min-height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .product-card {
+                padding: 1rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .messi-image img {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://cdn.shopify.com/s/files/1/0252/7490/8726/files/057F1EEA-5F29-4B91-8091-F869F79EE62D.png?height=628&pad_color=fff&v=1597250050&width=1200" alt="Messi Store Logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#shop" class="nav-link" data-section="shop">Shop</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="page-section hero active">
+        <div class="hero-content">
+            <h1>LM10 Store</h1>
+            <a href="#shop" class="cta-button" data-section="shop">Explore</a>
+        </div>
+    </section>
+
+    <section id="shop" class="page-section products">
+        <h2>Shop Merchandise</h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="kits">Kits</button>
+            <button class="filter-btn" data-filter="shoes">Shoes</button>
+            <button class="filter-btn" data-filter="accessories">Accessories</button>
+        </div>
+        <div class="product-grid">
+            <div class="product-card" data-category="kits" style="--index: 0;">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.g8jmaFfLDw3Kgmnfrb18LQHaHa?pid=Api&P=0&h=220" alt="Argentina Home Kit">
+                <h3>Argentina Home Kit</h3>
+                <p>Pkr 30000</p>
+            </div>
+            <div class="product-card" data-category="kits" style="--index: 1;">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.VzV-xmrREte4aYClKGoCFgHaHa?pid=Api&P=0&h=220" alt="Inter Miami Home Kit">
+                <h3>Inter Miami Home Kit</h3>
+                <p>Pkr 24990</p>
+            </div>
+            <div class="product-card" data-category="kits" style="--index: 2;">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.6dLSOXxwkUEBktmROIdvQgHaHa?pid=Api&P=0&h=220" alt="Barcelona Home Kit">
+                <h3>Barcelona Home Kit</h3>
+                <p>Pkr 7000</p>
+            </div>
+            <div class="product-card" data-category="kits" style="--index: 3;">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.ofMzBEEW_DIU4nErumHfwwHaHa?pid=Api&P=0&h=220" alt="PSG Away Kit">
+                <h3>PSG Away Kit</h3>
+                <p>Pkr 20000</p>
+            </div>
+            <div class="product-card" data-category="shoes" style="--index: 4;">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.723b4y_KobJmaMUvqLYCMgHaE6?pid=Api&P=0&h=220" alt="Messi Adidas X Speedflow">
+                <h3>Messi Adidas X Speedflow</h3>
+                <p>Pkr 24000</p>
+            </div>
+            <div class="product-card" data-category="shoes" style="--index: 5;">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.fh9L8b2qleqo6-b3HQj5cwHaEP?pid=Api&P=0&h=220" alt="Adidas Predator Elite">
+                <h3>Adidas Predator Elite</h3>
+                <p>Pkr 43000</p>
+            </div>
+            <div class="product-card" data-category="shoes" style="--index: 6;">
+                <img src="https://images.prodirectsport.com/ProductImages/Main/1019003_Main_1839866.jpg" alt="Nike Mercurial Vapor">
+                <h3>Nike Mercurial Vapor</h3>
+                <p>Pkr10000</p>
+            </div>
+            <div class="product-card" data-category="shoes" style="--index: 7;">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.SeRUtGruBjwHSur2bVAuqAHaHa?pid=Api&P=0&h=220" alt="Messi F50 Pro">
+                <h3>Messi F50 Pro</h3>
+                <p>Pkr 25000</p>
+            </div>
+            <div class="product-card" data-category="accessories" style="--index:0;">
+                <img src="https://images-na.ssl-images-amazon.com/images/I/81Gvv0EnQvL._AC_UL1500_.jpg" alt="Messi Cap">
+                <h3>Messi Cap</h3>
+                <p>Pkr 14999</p>
+            </div>
+            <div class="product-card" data-category="accessories" style="--index: 9;">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.6fC0VFWuGNp5aQUM5D3NKwHaEv?pid=Api&P=0&h=220" alt="Messi Wristband">
+                <h3>Messi Wristband</h3>
+                <p>Pkr 5000</p>
+            </div>
+            <div class="product-card" data-category="accessories" style="--index: 10;">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.1JzzvghyGQ56p9HFy0rfigHaHa?pid=Api&P=0&h=220" alt="Messi Backpack">
+                <h3>Messi Backpack</h3>
+                <p>Pkr10000</p>
+            </div>
+            <div class="product-card" data-category="accessories" style="--index: 11;">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.nhVB9c2yxJEhoRNSObCPAQHaHa?pid=Api&P=0&h=220" alt="Messi Shin Guards">
+                <h3>Messi Shin Guards</h3>
+                <p>Pkr 1250</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="page-section about">
+        <h2>About Lionel Messi</h2>
+        <div class="about-content">
+            <div class="messi-image">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.x-_556NXqkrbvaCiykSWHgHaE8?pid=Api&P=0&h=220" alt="Lionel Messi">
+            </div>
+            <div class="messi-bio">
+                <p>Lionel Messi, born on June 24, 1987, in Rosario, Argentina, is widely considered one of the greatest footballers of all time. From humble beginnings and a childhood diagnosis of growth hormone deficiency, Messi overcame immense odds to become a global icon. At age 13, he moved to Spain after FC Barcelona offered to fund his treatment and enroll him in their youth academy, La Masia. Making his first-team debut at just 17, Messi quickly rose to become the heart of the club, scoring 672 goals in 778 appearances and leading Barça to 10 La Liga titles, 7 Copa del Rey wins, and 4 Champions League trophies. His unique style — blending dazzling dribbling, precise passing, and clinical finishing — captivated fans worldwide. After a tearful departure from Barcelona in 2021 due to financial issues, he joined Paris Saint-Germain and later moved to Inter Miami in 2023, boosting the popularity of soccer in the U.S. Internationally, Messi faced criticism early in his career for not winning major titles with Argentina, but he silenced doubters by winning the Copa América in 2021 and the FIFA World Cup in 2022, delivering iconic performances that solidified his legacy. Despite his immense success, Messi remains humble and grounded, admired not only for his talent but also for his dedication and love for the game. His journey from a small boy in Argentina to a world champion and football legend continues to inspire millions, proving that true greatness is built on resilience, passion, and hard work.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="page-section contact">
+        <h2>Contact Us</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="Name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="https://cdn.shopify.com/s/files/1/0252/7490/8726/files/057F1EEA-5F29-4B91-8091-F869F79EE62D.png?height=628&pad_color=fff&v=1597250050&width=1200" alt="Messi Store Logo">
+            </div>
+            <div class="footer-links">
+                <a href="#shop" data-section="shop">Shop</a>
+                <a href="#about" data-section="about">About</a>
+                <a href="#contact" data-section="contact">Contact</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://x.com" target="_blank" class="social-icon">X</a>
+                <a href="https://instagram.com" target="_blank" class="social-icon">Instagram</a>
+                <a href="https://facebook.com" target="_blank" class="social-icon">Facebook</a>
+            </div>
+            <p>&copy; 2025 Official Messi Store. All rights reserved by Dur Muhammad.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Page Navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.page-section');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sectionId = link.dataset.section;
+                    sections.forEach(section => {
+                        section.classList.toggle('active', section.id === sectionId);
+                    });
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+            // Product Filter
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    const filter = button.dataset.filter;
+                    productCards.forEach((card, index) => {
+                        const isVisible = filter === 'all' || card.dataset.category === filter;
+                        card.style.display = isVisible ? 'block' : 'none';
+                        if (isVisible) {
+                            card.style.animation = `revealCard 0.8s ease forwards`;
+                            card.style.animationDelay = `${index * 0.1}s`;
+                        }
+                    });
+                });
+            });
+
+            // Contact Form Submission
+            const form = document.querySelector('.contact-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you soon.');
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
